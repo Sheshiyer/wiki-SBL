@@ -1,0 +1,148 @@
+---
+import Icon from './Icon.astro';
+---
+
+<button
+  id="theme-toggle"
+  class="theme-toggle"
+  aria-label="Toggle theme"
+  type="button"
+>
+  <Icon name="moon" size={18} class="theme-icon theme-icon-dark" />
+  <Icon name="sun" size={18} class="theme-icon theme-icon-light" />
+</button>
+
+<script>
+  class ThemeToggle {
+    private button: HTMLElement | null;
+    private html: HTMLElement;
+
+    constructor() {
+      this.button = document.getElementById('theme-toggle');
+      this.html = document.documentElement;
+
+      if (this.button) {
+        this.init();
+      }
+    }
+
+    private init() {
+      // Get saved theme or default to dark
+      const savedTheme = localStorage.getItem('theme') || 'dark';
+      this.setTheme(savedTheme, false); // Don't animate on initial load
+
+      // Bind click event
+      this.button?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const currentTheme = this.html.classList.contains('theme-dark') ? 'dark' : 'light';
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        this.setTheme(newTheme, true); // Animate on user click
+      });
+    }
+
+    private setTheme(theme: string, animate: boolean = true) {
+      // Add transition class for smooth theme change
+      if (animate) {
+        this.html.classList.add('theme-transitioning');
+        setTimeout(() => {
+          this.html.classList.remove('theme-transitioning');
+        }, 300);
+      }
+
+      if (theme === 'dark') {
+        this.html.classList.remove('theme-light');
+        this.html.classList.add('theme-dark');
+        localStorage.setItem('theme', 'dark');
+      } else {
+        this.html.classList.remove('theme-dark');
+        this.html.classList.add('theme-light');
+        localStorage.setItem('theme', 'light');
+      }
+    }
+  }
+
+  // Initialize immediately to prevent flash
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => new ThemeToggle());
+  } else {
+    new ThemeToggle();
+  }
+</script>
+
+<style>
+  .theme-toggle {
+    position: fixed;
+    top: var(--space-md);
+    right: var(--space-md);
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--glass-surface);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    color: var(--text-rune);
+    cursor: pointer;
+    z-index: 50;
+    transition: all 200ms ease-out;
+  }
+
+  .theme-toggle:hover {
+    background: var(--glass-surface-hover);
+    transform: scale(1.05);
+  }
+
+  .theme-toggle:active {
+    transform: scale(0.95);
+  }
+
+  .theme-icon {
+    position: absolute;
+    transition: transform 200ms ease-out, opacity 200ms ease-out;
+    stroke-width: 2;
+  }
+
+  .theme-toggle:hover .theme-icon {
+    transform: rotate(15deg);
+  }
+
+  /* Show/hide icons based on theme */
+  .theme-icon-light {
+    display: none;
+    opacity: 0;
+  }
+
+  :global(.theme-light) .theme-icon-dark {
+    display: none;
+    opacity: 0;
+  }
+
+  :global(.theme-light) .theme-icon-light {
+    display: block;
+    opacity: 1;
+  }
+
+  :global(.theme-dark) .theme-icon-dark {
+    display: block;
+    opacity: 1;
+  }
+
+  :global(.theme-dark) .theme-icon-light {
+    display: none;
+    opacity: 0;
+  }
+
+  /* Smooth theme transition */
+  :global(.theme-transitioning) {
+    transition: background-color 300ms ease-out, color 300ms ease-out;
+  }
+
+  :global(.theme-transitioning) * {
+    transition: background-color 300ms ease-out, 
+                color 300ms ease-out,
+                border-color 300ms ease-out;
+  }
+</style>

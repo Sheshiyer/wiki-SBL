@@ -1,0 +1,461 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import StatCard from '../components/StatCard.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<BaseLayout
+  title="SandBoxLife Wiki"
+  description="Official knowledge base for the SandBoxLife dual-engine platform"
+>
+  <main id="main-content" class="main-content">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-container">
+        <!-- Logo & Title -->
+        <div class="hero-header">
+          <div class="hero-logo">
+            <Icon name="castle" size={48} class="hero-logo-icon" />
+          </div>
+          <h1 class="hero-title">SandBoxLife Wiki</h1>
+          <p class="hero-subtitle">
+            From Wanderer to Ascended Author: 25 Years of Behavioral Analytics
+          </p>
+          
+          <!-- CTA Buttons -->
+          <div class="hero-actions">
+            <a href="/docs/product/overview" class="btn btn-primary">
+              <Icon name="book" size={18} />
+              <span>Start Reading</span>
+            </a>
+            <a href="/docs/product/methodology" class="btn btn-ghost">
+              <Icon name="sparkles" size={18} />
+              <span>Explore Methodology</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+          <StatCard icon="scroll" value="100" label="Levels" />
+          <StatCard icon="target" value="34" label="Icons" />
+          <StatCard icon="calendar" value="25" label="Years" />
+          <StatCard icon="users" value="B2B+B2C" label="Platforms" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Links Section -->
+    <section class="quick-links-section">
+      <div class="section-container">
+        <h2 class="section-title">Explore the Knowledge Base</h2>
+        
+        <!-- Quick Links Grid -->
+        <div class="quick-links-grid">
+          <!-- Product -->
+          <a href="/docs/product" class="quick-link">
+            <div class="quick-link-icon">
+              <Icon name="book" size={24} />
+            </div>
+            <div class="quick-link-content">
+              <h3 class="quick-link-title">Product</h3>
+              <p class="quick-link-description">
+                Dual-engine platform, technical architecture, gamification system
+              </p>
+            </div>
+          </a>
+
+          <!-- Strategy -->
+          <a href="/docs/strategy" class="quick-link">
+            <div class="quick-link-icon">
+              <Icon name="target" size={24} />
+            </div>
+            <div class="quick-link-content">
+              <h3 class="quick-link-title">Strategy</h3>
+              <p class="quick-link-description">
+                Brand positioning, audience personas, messaging frameworks
+              </p>
+            </div>
+          </a>
+
+          <!-- Market Intelligence -->
+          <a href="/docs/market-intelligence" class="quick-link">
+            <div class="quick-link-icon">
+              <Icon name="flask" size={24} />
+            </div>
+            <div class="quick-link-content">
+              <h3 class="quick-link-title">Market Intelligence</h3>
+              <p class="quick-link-description">
+                Competitive analysis, market gaps, validation data
+              </p>
+            </div>
+          </a>
+
+          <!-- Sales & Fundraising -->
+          <a href="/docs/sales-fundraising" class="quick-link">
+            <div class="quick-link-icon">
+              <Icon name="briefcase" size={24} />
+            </div>
+            <div class="quick-link-content">
+              <h3 class="quick-link-title">Sales & Fundraising</h3>
+              <p class="quick-link-description">
+                Pitch deck outline, investor outreach sequences
+              </p>
+            </div>
+          </a>
+
+          <!-- Marketing & Content -->
+          <a href="/docs/marketing-content" class="quick-link">
+            <div class="quick-link-icon">
+              <Icon name="megaphone" size={24} />
+            </div>
+            <div class="quick-link-content">
+              <h3 class="quick-link-title">Marketing & Content</h3>
+              <p class="quick-link-description">
+                Campaign video scripts, press releases, social calendar
+              </p>
+            </div>
+          </a>
+
+          <!-- Resources -->
+          <a href="/docs/resources" class="quick-link">
+            <div class="quick-link-icon">
+              <Icon name="library" size={24} />
+            </div>
+            <div class="quick-link-content">
+              <h3 class="quick-link-title">Resources</h3>
+              <p class="quick-link-description">
+                Key statistics, validation timeline, technical specs
+              </p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Highlights -->
+    <section class="highlights-section">
+      <div class="section-container section-container-narrow">
+        <div class="highlight-card">
+          <h2 class="highlight-title">The Dual-Engine Advantage</h2>
+          <p class="highlight-description">
+            SandBoxLife combines a gamified consumer app (Adventure Mode) with a clinical-grade B2B platform, 
+            powered by 25 years of validated behavioral analytics methodology.
+          </p>
+          <div class="highlight-badges">
+            <span class="badge badge-accent">
+              <Icon name="swords" size={14} />
+              <span>Adventure Mode</span>
+            </span>
+            <span class="badge badge-sage">
+              <Icon name="building" size={14} />
+              <span>Enterprise Platform</span>
+            </span>
+            <span class="badge">
+              <Icon name="brain" size={14} />
+              <span>AI-Powered</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  /* ========================================
+     Main Content Layout
+     ======================================== */
+  
+  .main-content {
+    min-height: 100vh;
+    padding-top: calc(42px + var(--space-md) + var(--space-md));
+  }
+
+  /* ========================================
+     Hero Section
+     ======================================== */
+
+  .hero {
+    padding: var(--space-2xl) var(--space-md);
+    background: 
+      radial-gradient(ellipse at 20% 20%, rgba(251, 191, 36, 0.05) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(41, 151, 255, 0.05) 0%, transparent 50%);
+  }
+
+  @media (min-width: 768px) {
+    .hero {
+      padding: var(--space-3xl) var(--space-xl);
+    }
+  }
+
+  .hero-container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .hero-header {
+    text-align: center;
+    margin-bottom: var(--space-2xl);
+  }
+
+  .hero-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    background: var(--glass-surface);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    margin-bottom: var(--space-lg);
+  }
+
+  .hero-logo-icon {
+    color: var(--accent-xp);
+  }
+
+  .hero-title {
+    font-family: var(--font-heading);
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    color: var(--text-rune);
+    margin-bottom: var(--space-md);
+  }
+
+  @media (min-width: 768px) {
+    .hero-title {
+      font-size: var(--text-4xl);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero-title {
+      font-size: var(--text-5xl);
+    }
+  }
+
+  .hero-subtitle {
+    font-size: var(--text-lg);
+    color: var(--text-chronicle);
+    max-width: 500px;
+    margin: 0 auto var(--space-xl);
+    line-height: 1.6;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    align-items: center;
+  }
+
+  @media (min-width: 480px) {
+    .hero-actions {
+      flex-direction: row;
+      justify-content: center;
+    }
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  @media (min-width: 480px) {
+    .hero-actions .btn {
+      width: auto;
+    }
+  }
+
+  /* Stats Grid */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+  }
+
+  @media (min-width: 768px) {
+    .stats-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  /* ========================================
+     Section Containers
+     ======================================== */
+
+  .section-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 var(--space-md);
+  }
+
+  .section-container-narrow {
+    max-width: 700px;
+  }
+
+  .section-title {
+    font-family: var(--font-heading);
+    font-size: var(--text-2xl);
+    font-weight: 600;
+    color: var(--text-rune);
+    text-align: center;
+    margin-bottom: var(--space-xl);
+  }
+
+  /* ========================================
+     Quick Links Section
+     ======================================== */
+
+  .quick-links-section {
+    padding: var(--space-2xl) var(--space-md);
+  }
+
+  .quick-links-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  @media (min-width: 640px) {
+    .quick-links-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .quick-links-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .quick-link {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+    background: var(--glass-surface);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    text-decoration: none;
+    transition: all 200ms ease-out;
+  }
+
+  .quick-link:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  }
+
+  .quick-link-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: var(--bg-scroll);
+    border-radius: var(--radius-md);
+    color: var(--accent-xp);
+    flex-shrink: 0;
+  }
+
+  .quick-link-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .quick-link-title {
+    font-family: var(--font-heading);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--text-rune);
+    margin-bottom: var(--space-xs);
+  }
+
+  .quick-link-description {
+    font-size: var(--text-sm);
+    color: var(--text-chronicle);
+    line-height: 1.5;
+  }
+
+  /* ========================================
+     Highlights Section
+     ======================================== */
+
+  .highlights-section {
+    padding: var(--space-2xl) var(--space-md) var(--space-3xl);
+  }
+
+  .highlight-card {
+    background: var(--glass-surface);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-xl);
+    text-align: center;
+  }
+
+  @media (min-width: 768px) {
+    .highlight-card {
+      padding: var(--space-2xl);
+    }
+  }
+
+  .highlight-title {
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    font-weight: 600;
+    color: var(--text-rune);
+    margin-bottom: var(--space-md);
+  }
+
+  @media (min-width: 768px) {
+    .highlight-title {
+      font-size: var(--text-2xl);
+    }
+  }
+
+  .highlight-description {
+    font-size: var(--text-base);
+    color: var(--text-chronicle);
+    line-height: 1.7;
+    margin-bottom: var(--space-lg);
+  }
+
+  .highlight-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    justify-content: center;
+  }
+
+  /* Badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-xs) var(--space-sm);
+    background: var(--bg-scroll);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-full);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    color: var(--text-chronicle);
+  }
+
+  .badge-accent {
+    background: rgba(251, 191, 36, 0.15);
+    border-color: rgba(251, 191, 36, 0.3);
+    color: var(--accent-xp);
+  }
+
+  .badge-sage {
+    background: rgba(111, 207, 151, 0.15);
+    border-color: rgba(111, 207, 151, 0.3);
+    color: var(--accent-sage);
+  }
+</style>

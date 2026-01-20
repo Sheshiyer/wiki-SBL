@@ -1,0 +1,340 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import TableOfContents from '../../components/TableOfContents.astro';
+import Icon from '../../components/Icon.astro';
+
+// Generate static paths for all docs
+export async function getStaticPaths() {
+  const docs = await getCollection('docs');
+  return docs.map((doc) => ({
+    params: { slug: doc.slug },
+    props: { doc },
+  }));
+}
+
+// Get the doc from props
+const { doc } = Astro.props;
+
+// Render the content
+const { Content, headings } = await doc.render();
+
+// Get frontmatter
+const { title, description, category, tags, lastUpdated, relatedPages } = doc.data;
+
+// Calculate reading time
+const wordCount = doc.body.split(/\s+/).length;
+const readingTime = Math.ceil(wordCount / 200);
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="doc-layout">
+    <!-- Main Content Area -->
+    <main id="main-content" class="doc-main">
+      <div class="doc-container">
+        <!-- Breadcrumb -->
+        <Breadcrumb />
+
+        <!-- Page Header -->
+        <header class="doc-header">
+          <h1 class="doc-title">{title}</h1>
+          {description && (
+            <p class="doc-description">{description}</p>
+          )}
+
+          <!-- Metadata -->
+          <div class="doc-meta">
+            {category && (
+              <span class="doc-meta-badge">
+                {category.replace(/-/g, ' ').replace(/\b\w/g, (l: string) => l.toUpperCase())}
+              </span>
+            )}
+            {tags && Array.isArray(tags) && tags.map((tag: string) => (
+              <span class="doc-tag">#{tag}</span>
+            ))}
+            {lastUpdated && (
+              <span class="doc-meta-item">
+                <Icon name="calendar" size={14} />
+                <span>Updated {lastUpdated}</span>
+              </span>
+            )}
+            <span class="doc-meta-item">
+              <Icon name="book" size={14} />
+              <span>{readingTime} min read</span>
+            </span>
+          </div>
+        </header>
+
+        <!-- Mobile TOC Toggle -->
+        <details class="mobile-toc">
+          <summary class="mobile-toc-toggle">
+            <Icon name="file-text" size={16} />
+            <span>On this page</span>
+            <Icon name="chevron-down" size={14} class="mobile-toc-arrow" />
+          </summary>
+          <div class="mobile-toc-content">
+            <TableOfContents headings={headings} />
+          </div>
+        </details>
+
+        <!-- Content -->
+        <article class="prose">
+          <Content />
+        </article>
+
+        <!-- Related Pages -->
+        {relatedPages && Array.isArray(relatedPages) && relatedPages.length > 0 && (
+          <section class="doc-related">
+            <h2>Related Chronicles</h2>
+            <div class="doc-related-links">
+              {relatedPages.map((page: string) => (
+                <a href={`/docs/${page}`} class="doc-related-link">
+                  <Icon name="file-text" size={14} />
+                  <span>{page.replace(/-/g, ' ').replace(/\b\w/g, (l: string) => l.toUpperCase())}</span>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <!-- Page Footer -->
+        <footer class="doc-footer">
+          <p>May your chronicles be legendary.</p>
+        </footer>
+      </div>
+    </main>
+
+    <!-- Table of Contents Sidebar (Desktop) -->
+    <aside class="doc-toc">
+      <TableOfContents headings={headings} />
+    </aside>
+  </div>
+</BaseLayout>
+
+<style>
+  /* ========================================
+     Doc Layout
+     ======================================== */
+
+  .doc-layout {
+    display: flex;
+    min-height: 100vh;
+  }
+
+  .doc-main {
+    flex: 1;
+    padding: var(--space-lg);
+    min-width: 0; /* Prevent overflow */
+  }
+
+  @media (min-width: 768px) {
+    .doc-main {
+      padding: var(--space-xl);
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .doc-main {
+      margin-right: 240px; /* TOC sidebar width + gap */
+    }
+  }
+
+  .doc-container {
+    max-width: 750px;
+    margin: 0 auto;
+  }
+
+  /* ========================================
+     Doc Header
+     ======================================== */
+
+  .doc-header {
+    margin-bottom: var(--space-xl);
+  }
+
+  .doc-title {
+    font-family: var(--font-heading);
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    color: var(--text-rune);
+    margin-bottom: var(--space-md);
+    line-height: 1.2;
+  }
+
+  @media (min-width: 768px) {
+    .doc-title {
+      font-size: var(--text-3xl);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .doc-title {
+      font-size: var(--text-4xl);
+    }
+  }
+
+  .doc-description {
+    font-size: var(--text-lg);
+    color: var(--text-chronicle);
+    margin-bottom: var(--space-lg);
+    line-height: 1.6;
+  }
+
+  .doc-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
+    font-size: var(--text-sm);
+    color: var(--text-whisper);
+  }
+
+  .doc-meta-badge {
+    padding: var(--space-xs) var(--space-sm);
+    background: var(--glass-surface);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-full);
+    text-transform: capitalize;
+  }
+
+  .doc-tag {
+    padding: var(--space-xs) var(--space-sm);
+    background: rgba(111, 207, 151, 0.15);
+    color: var(--accent-sage);
+    border-radius: var(--radius-full);
+    font-weight: 500;
+  }
+
+  .doc-meta-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+
+  /* ========================================
+     Mobile TOC
+     ======================================== */
+
+  .mobile-toc {
+    margin-bottom: var(--space-xl);
+    background: var(--glass-surface);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+  }
+
+  @media (min-width: 1280px) {
+    .mobile-toc {
+      display: none;
+    }
+  }
+
+  .mobile-toc-toggle {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+    cursor: pointer;
+    color: var(--text-chronicle);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    list-style: none;
+  }
+
+  .mobile-toc-toggle::-webkit-details-marker {
+    display: none;
+  }
+
+  .mobile-toc-toggle:hover {
+    color: var(--text-rune);
+  }
+
+  .mobile-toc-arrow {
+    margin-left: auto;
+    transition: transform 200ms ease-out;
+  }
+
+  .mobile-toc[open] .mobile-toc-arrow {
+    transform: rotate(180deg);
+  }
+
+  .mobile-toc-content {
+    padding: 0 var(--space-md) var(--space-md);
+  }
+
+  /* ========================================
+     Related Pages
+     ======================================== */
+
+  .doc-related {
+    margin-top: var(--space-2xl);
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--glass-border);
+  }
+
+  .doc-related h2 {
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    color: var(--text-rune);
+    margin-bottom: var(--space-lg);
+  }
+
+  .doc-related-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+  }
+
+  .doc-related-link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-sm) var(--space-md);
+    background: var(--glass-surface);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    color: var(--text-chronicle);
+    text-decoration: none;
+    font-size: var(--text-sm);
+    transition: all 150ms ease-out;
+  }
+
+  .doc-related-link:hover {
+    background: var(--glass-surface-hover);
+    color: var(--text-rune);
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+
+  /* ========================================
+     Doc Footer
+     ======================================== */
+
+  .doc-footer {
+    margin-top: var(--space-2xl);
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--glass-border);
+    text-align: center;
+    font-size: var(--text-sm);
+    color: var(--text-whisper);
+  }
+
+  /* ========================================
+     TOC Sidebar (Desktop)
+     ======================================== */
+
+  .doc-toc {
+    display: none;
+    position: fixed;
+    right: var(--space-lg);
+    top: 50%;
+    transform: translateY(-50%);
+    width: 200px;
+    max-height: calc(100vh - 4rem);
+  }
+
+  @media (min-width: 1280px) {
+    .doc-toc {
+      display: block;
+    }
+  }
+</style>

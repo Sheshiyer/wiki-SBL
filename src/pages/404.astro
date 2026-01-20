@@ -1,0 +1,122 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<BaseLayout
+  title="Page Not Found"
+  description="The page you're looking for doesn't exist in the SandBoxLife Wiki"
+>
+  <main class="error-page">
+    <div class="error-container">
+      <div class="error-card">
+        <div class="error-icon">
+          <Icon name="castle" size={64} />
+        </div>
+        <h1 class="error-title">Page Not Found</h1>
+        <p class="error-description">
+          The ancient tome you're seeking doesn't exist in our library.
+        </p>
+        <div class="error-actions">
+          <a href="/" class="btn btn-primary">
+            <Icon name="home" size={18} />
+            <span>Return to Library</span>
+          </a>
+          <a href="/docs/product/overview" class="btn btn-ghost">
+            <Icon name="book" size={18} />
+            <span>Start Reading</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .error-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-lg);
+    padding-top: calc(var(--space-lg) + 60px);
+  }
+
+  @media (min-width: 1024px) {
+    .error-page {
+      margin-left: 280px;
+      padding-top: var(--space-lg);
+    }
+  }
+
+  .error-container {
+    max-width: 500px;
+    width: 100%;
+  }
+
+  .error-card {
+    background: var(--glass-surface);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-xl);
+    text-align: center;
+  }
+
+  @media (min-width: 768px) {
+    .error-card {
+      padding: var(--space-2xl);
+    }
+  }
+
+  .error-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100px;
+    height: 100px;
+    background: var(--bg-scroll);
+    border-radius: var(--radius-xl);
+    margin-bottom: var(--space-lg);
+    color: var(--accent-xp);
+  }
+
+  .error-title {
+    font-family: var(--font-heading);
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    color: var(--text-rune);
+    margin-bottom: var(--space-md);
+  }
+
+  @media (min-width: 768px) {
+    .error-title {
+      font-size: var(--text-3xl);
+    }
+  }
+
+  .error-description {
+    font-size: var(--text-lg);
+    color: var(--text-chronicle);
+    margin-bottom: var(--space-xl);
+    line-height: 1.6;
+  }
+
+  .error-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  @media (min-width: 480px) {
+    .error-actions {
+      flex-direction: row;
+      justify-content: center;
+    }
+  }
+
+  .error-actions .btn {
+    justify-content: center;
+  }
+</style>

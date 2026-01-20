@@ -1,0 +1,104 @@
+---
+import Icon from './Icon.astro';
+
+// Generate breadcrumbs from current URL path
+const currentPath = Astro.url.pathname;
+const pathSegments = currentPath.split('/').filter(Boolean);
+
+interface BreadcrumbItem {
+  label: string;
+  href: string;
+  isHome?: boolean;
+}
+
+const breadcrumbs: BreadcrumbItem[] = [
+  { label: 'Home', href: '/', isHome: true }
+];
+
+let currentHref = '';
+for (let i = 0; i < pathSegments.length; i++) {
+  currentHref += `/${pathSegments[i]}`;
+  const label = pathSegments[i]
+    .replace(/-/g, ' ')
+    .replace(/\b\w/g, (l) => l.toUpperCase());
+  breadcrumbs.push({ label, href: currentHref });
+}
+---
+
+<nav aria-label="Breadcrumb" class="breadcrumb">
+  <ol class="breadcrumb-list">
+    {breadcrumbs.map((item, index) => (
+      <>
+        <li class="breadcrumb-item">
+          {index === breadcrumbs.length - 1 ? (
+            <span class="breadcrumb-current" aria-current="page">
+              {item.label}
+            </span>
+          ) : (
+            <a href={item.href} class="breadcrumb-link">
+              {item.isHome ? (
+                <Icon name="home" size={14} class="breadcrumb-home-icon" />
+              ) : null}
+              <span>{item.label}</span>
+            </a>
+          )}
+        </li>
+        {index < breadcrumbs.length - 1 && (
+          <li class="breadcrumb-separator" aria-hidden="true">
+            <Icon name="chevron-right" size={12} />
+          </li>
+        )}
+      </>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  .breadcrumb {
+    margin-bottom: var(--space-lg);
+  }
+
+  .breadcrumb-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: var(--text-sm);
+  }
+
+  .breadcrumb-item {
+    display: flex;
+    align-items: center;
+  }
+
+  .breadcrumb-link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    color: var(--text-chronicle);
+    text-decoration: none;
+    transition: color 150ms ease-out;
+  }
+
+  .breadcrumb-link:hover {
+    color: var(--accent-xp);
+  }
+
+  .breadcrumb-home-icon {
+    opacity: 0.7;
+  }
+
+  .breadcrumb-current {
+    color: var(--text-rune);
+    font-weight: 500;
+  }
+
+  .breadcrumb-separator {
+    color: var(--text-whisper);
+    display: flex;
+    align-items: center;
+  }
+</style>

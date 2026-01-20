@@ -1,0 +1,598 @@
+---
+import { navigation, type NavItem } from '../utils/navigation.ts';
+import Icon from './Icon.astro';
+
+const currentPath = Astro.url.pathname;
+
+// Helper to check if a section is active
+function isActive(slug: string): boolean {
+  return currentPath === slug || currentPath.startsWith(slug + '/');
+}
+
+// Helper to check if section should be expanded
+function shouldExpand(item: NavItem): boolean {
+  if (isActive(item.slug)) return true;
+  if (item.children) {
+    return item.children.some(child => isActive(child.slug));
+  }
+  return false;
+}
+---
+
+<!-- Desktop Navigation Sidebar -->
+<nav class="nav-sidebar" aria-label="Main navigation">
+  <div class="nav-sidebar-inner">
+    <!-- Logo -->
+    <a href="/" class="nav-logo">
+      <Icon name="castle" size={24} class="nav-logo-icon" />
+      <span class="nav-logo-text">SandBoxLife</span>
+    </a>
+
+    <!-- Divider -->
+    <div class="nav-divider"></div>
+
+    <!-- Navigation Items -->
+    <ul class="nav-list" role="list">
+      {navigation.map((item, idx) => {
+        const expanded = shouldExpand(item);
+        const itemId = `nav-item-${idx}`;
+        return (
+          <li class="nav-group">
+            <a
+              href={item.slug}
+              class:list={['nav-item nav-item-parent', { active: isActive(item.slug) }]}
+              data-has-children={item.children && item.children.length > 0 ? 'true' : 'false'}
+            >
+              {item.icon && <Icon name={item.icon} size={18} class="nav-icon" />}
+              <span class="nav-label">{item.label}</span>
+              {item.children && item.children.length > 0 && (
+                <Icon 
+                  name="chevron-right" 
+                  size={14} 
+                  class:list={['nav-arrow', { 'nav-arrow-expanded': expanded }]} 
+                />
+              )}
+            </a>
+            {item.children && item.children.length > 0 && (
+              <ul 
+                class:list={['nav-children', { expanded }]} 
+                role="list"
+                data-nav-children={itemId}
+              >
+                {item.children.map(child => (
+                  <li>
+                    <a
+                      href={child.slug}
+                      class:list={['nav-item nav-item-child', { active: currentPath === child.slug }]}
+                    >
+                      <span class="nav-label">{child.label}</span>
+                      {child.badge && <span class="nav-badge">{child.badge}</span>}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</nav>
+
+<!-- Mobile Navigation Toggle Button -->
+<button
+  id="mobile-nav-toggle"
+  class="mobile-nav-toggle"
+  aria-label="Toggle navigation menu"
+  aria-expanded="false"
+  aria-controls="mobile-nav-overlay"
+  type="button"
+>
+  <Icon name="menu" size={20} class="mobile-nav-icon-open" />
+  <Icon name="x" size={20} class="mobile-nav-icon-close" />
+</button>
+
+<!-- Mobile Navigation Overlay -->
+<div id="mobile-nav-overlay" class="mobile-nav-overlay" aria-hidden="true">
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <div class="mobile-nav-header">
+      <a href="/" class="nav-logo">
+        <Icon name="castle" size={24} class="nav-logo-icon" />
+        <span class="nav-logo-text">SandBoxLife</span>
+      </a>
+      <button id="mobile-nav-close" class="mobile-nav-close" aria-label="Close navigation">
+        <Icon name="x" size={20} />
+      </button>
+    </div>
+
+    <div class="nav-divider"></div>
+
+    <ul class="nav-list" role="list">
+      {navigation.map((item, idx) => {
+        const expanded = shouldExpand(item);
+        return (
+          <li class="nav-group">
+            <a
+              href={item.slug}
+              class:list={['nav-item nav-item-parent', { active: isActive(item.slug) }]}
+            >
+              {item.icon && <Icon name={item.icon} size={18} class="nav-icon" />}
+              <span class="nav-label">{item.label}</span>
+              {item.children && item.children.length > 0 && (
+                <Icon 
+                  name="chevron-right" 
+                  size={14} 
+                  class:list={['nav-arrow', { 'nav-arrow-expanded': expanded }]} 
+                />
+              )}
+            </a>
+            {item.children && item.children.length > 0 && (
+              <ul class:list={['nav-children', { expanded: true }]} role="list">
+                {item.children.map(child => (
+                  <li>
+                    <a
+                      href={child.slug}
+                      class:list={['nav-item nav-item-child', { active: currentPath === child.slug }]}
+                    >
+                      <span class="nav-label">{child.label}</span>
+                      {child.badge && <span class="nav-badge">{child.badge}</span>}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  </nav>
+</div>
+
+<script>
+  // Desktop navigation expand/collapse
+  document.addEventListener('DOMContentLoaded', () => {
+    const navItems = document.querySelectorAll('.nav-item-parent[data-has-children="true"]');
+    
+    navItems.forEach(item => {
+      const arrow = item.querySelector('.nav-arrow');
+      
+      // Make arrow clickable to toggle
+      if (arrow) {
+        arrow.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const children = item.nextElementSibling as HTMLElement;
+          if (children && children.classList.contains('nav-children')) {
+            const isExpanded = children.classList.contains('expanded');
+            
+            if (isExpanded) {
+              children.classList.remove('expanded');
+              arrow.classList.remove('nav-arrow-expanded');
+            } else {
+              children.classList.add('expanded');
+              arrow.classList.add('nav-arrow-expanded');
+            }
+          }
+        });
+      }
+      
+      // Allow clicking the label to navigate, but arrow to toggle
+      item.addEventListener('click', (e) => {
+        const target = e.target as HTMLElement;
+        // If clicking the arrow, prevent navigation
+        if (target.closest('.nav-arrow')) {
+          e.preventDefault();
+        }
+      });
+    });
+  });
+
+  // Mobile navigation
+  class MobileNavigation {
+    private toggle: HTMLElement | null;
+    private overlay: HTMLElement | null;
+    private closeBtn: HTMLElement | null;
+
+    constructor() {
+      this.toggle = document.getElementById('mobile-nav-toggle');
+      this.overlay = document.getElementById('mobile-nav-overlay');
+      this.closeBtn = document.getElementById('mobile-nav-close');
+
+      if (this.toggle && this.overlay) {
+        this.init();
+      }
+    }
+
+    private init() {
+      this.toggle?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.toggleNav();
+      });
+      
+      this.closeBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.closeNav();
+      });
+      
+      this.overlay?.addEventListener('click', (e) => {
+        if (e.target === this.overlay) {
+          this.closeNav();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && this.isOpen()) {
+          this.closeNav();
+        }
+      });
+    }
+
+    private isOpen(): boolean {
+      return this.toggle?.getAttribute('aria-expanded') === 'true';
+    }
+
+    private toggleNav() {
+      if (this.isOpen()) {
+        this.closeNav();
+      } else {
+        this.openNav();
+      }
+    }
+
+    private openNav() {
+      if (!this.overlay || !this.toggle) return;
+      
+      this.overlay.classList.add('is-open');
+      this.overlay.setAttribute('aria-hidden', 'false');
+      this.toggle.setAttribute('aria-expanded', 'true');
+      this.toggle.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    private closeNav() {
+      if (!this.overlay || !this.toggle) return;
+      
+      this.overlay.classList.remove('is-open');
+      this.overlay.setAttribute('aria-hidden', 'true');
+      this.toggle.setAttribute('aria-expanded', 'false');
+      this.toggle.classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => new MobileNavigation());
+  } else {
+    new MobileNavigation();
+  }
+</script>
+
+<style>
+  /* ========================================
+     Desktop Navigation Sidebar
+     ======================================== */
+
+  .nav-sidebar {
+    position: fixed;
+    left: var(--space-md);
+    top: 50%;
+    transform: translateY(-50%);
+    width: 260px;
+    max-height: calc(100vh - 4rem);
+    z-index: 40;
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    .nav-sidebar {
+      display: block;
+    }
+  }
+
+  .nav-sidebar-inner {
+    background: var(--glass-surface);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-lg);
+    max-height: calc(100vh - 4rem);
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  /* Custom scrollbar for nav */
+  .nav-sidebar-inner::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .nav-sidebar-inner::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .nav-sidebar-inner::-webkit-scrollbar-thumb {
+    background: var(--glass-border);
+    border-radius: 3px;
+  }
+
+  /* Logo */
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    text-decoration: none;
+    padding: var(--space-xs) 0;
+    transition: opacity 150ms ease-out;
+  }
+
+  .nav-logo:hover {
+    opacity: 0.8;
+  }
+
+  .nav-logo-icon {
+    color: var(--accent-xp);
+    flex-shrink: 0;
+  }
+
+  .nav-logo-text {
+    font-family: var(--font-heading);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--text-rune);
+  }
+
+  /* Divider */
+  .nav-divider {
+    height: 1px;
+    background: var(--glass-border);
+    margin: var(--space-md) 0;
+  }
+
+  /* Navigation List */
+  .nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .nav-group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-md);
+    color: var(--text-chronicle);
+    text-decoration: none;
+    font-size: var(--text-sm);
+    transition: all 150ms ease-out;
+    cursor: pointer;
+  }
+
+  .nav-item:hover {
+    background: var(--bg-scroll);
+    color: var(--text-rune);
+  }
+
+  .nav-item.active {
+    background: var(--accent-xp);
+    color: var(--bg-dungeon);
+  }
+
+  .nav-item.active:hover {
+    background: #f59e0b;
+  }
+
+  .nav-item-parent {
+    font-weight: 500;
+  }
+
+  .nav-icon {
+    flex-shrink: 0;
+    opacity: 0.8;
+    stroke-width: 2;
+  }
+
+  .nav-item.active .nav-icon {
+    opacity: 1;
+  }
+
+  .nav-label {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .nav-arrow {
+    flex-shrink: 0;
+    opacity: 0.5;
+    transition: transform 200ms ease-out, opacity 200ms ease-out;
+    stroke-width: 2;
+    transform: rotate(0deg);
+    cursor: pointer;
+    pointer-events: auto;
+  }
+
+  .nav-arrow:hover {
+    opacity: 0.8;
+  }
+
+  .nav-arrow-expanded {
+    transform: rotate(90deg);
+  }
+
+  .nav-item.active .nav-arrow {
+    opacity: 0.8;
+  }
+
+  .nav-badge {
+    font-size: 0.65rem;
+    padding: 2px 6px;
+    background: rgba(111, 207, 151, 0.2);
+    color: var(--accent-sage);
+    border-radius: var(--radius-full);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .nav-item.active .nav-badge {
+    background: rgba(0, 0, 0, 0.2);
+    color: inherit;
+  }
+
+  /* Child Navigation */
+  .nav-children {
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+    margin-left: calc(var(--space-md) + 18px);
+    margin-top: var(--space-xs);
+    padding-left: var(--space-sm);
+    border-left: 1px solid var(--glass-border);
+    list-style: none;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 300ms ease-out, opacity 200ms ease-out;
+    opacity: 0;
+  }
+
+  .nav-children.expanded {
+    display: flex;
+    max-height: 500px;
+    opacity: 1;
+  }
+
+  .nav-item-child {
+    font-size: var(--text-xs);
+    padding: var(--space-xs) var(--space-sm);
+    font-weight: 400;
+  }
+
+  /* ========================================
+     Mobile Navigation
+     ======================================== */
+
+  .mobile-nav-toggle {
+    position: fixed;
+    top: var(--space-md);
+    left: var(--space-md);
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--glass-surface);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    color: var(--text-rune);
+    cursor: pointer;
+    z-index: 50;
+    transition: all 150ms ease-out;
+    border: none;
+  }
+
+  .mobile-nav-toggle .mobile-nav-icon-close {
+    display: none;
+  }
+
+  .mobile-nav-toggle.is-open .mobile-nav-icon-open {
+    display: none;
+  }
+
+  .mobile-nav-toggle.is-open .mobile-nav-icon-close {
+    display: block;
+  }
+
+  @media (min-width: 1024px) {
+    .mobile-nav-toggle {
+      display: none;
+    }
+  }
+
+  .mobile-nav-toggle:hover {
+    background: var(--glass-surface-hover);
+    transform: scale(1.05);
+  }
+
+  .mobile-nav-toggle:active {
+    transform: scale(0.95);
+  }
+
+  .mobile-nav-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 45;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 200ms ease-out, visibility 200ms ease-out;
+  }
+
+  .mobile-nav-overlay.is-open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .mobile-nav {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 300px;
+    max-width: 85vw;
+    height: 100%;
+    background: var(--bg-dungeon);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border-right: 1px solid var(--glass-border);
+    padding: var(--space-lg);
+    overflow-y: auto;
+    transform: translateX(-100%);
+    transition: transform 200ms ease-out;
+  }
+
+  .mobile-nav-overlay.is-open .mobile-nav {
+    transform: translateX(0);
+  }
+
+  .mobile-nav-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-md);
+  }
+
+  .mobile-nav-close {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    color: var(--text-chronicle);
+    cursor: pointer;
+    transition: all 150ms ease-out;
+  }
+
+  .mobile-nav-close:hover {
+    background: var(--bg-scroll);
+    color: var(--text-rune);
+  }
+
+  @media (min-width: 1024px) {
+    .mobile-nav-overlay {
+      display: none !important;
+    }
+  }
+</style>

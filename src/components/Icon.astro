@@ -1,0 +1,85 @@
+---
+// Icon component using Lucide icons
+import {
+  Book,
+  Target,
+  FlaskConical,
+  Briefcase,
+  Megaphone,
+  Library,
+  Home,
+  Scroll,
+  Calendar,
+  Users,
+  Castle,
+  ChevronRight,
+  ChevronDown,
+  Menu,
+  X,
+  Sun,
+  Moon,
+  Search,
+  ExternalLink,
+  FileText,
+  MessageSquare,
+  TrendingUp,
+  Shield,
+  Cpu,
+  Swords,
+  Building2,
+  Brain,
+  Sparkles,
+  Award,
+  BarChart3,
+  type LucideIcon
+} from 'lucide-astro';
+
+export interface Props {
+  name: string;
+  size?: number;
+  class?: string;
+}
+
+const { name, size = 20, class: className = '' } = Astro.props;
+
+const icons: Record<string, LucideIcon> = {
+  book: Book,
+  target: Target,
+  flask: FlaskConical,
+  briefcase: Briefcase,
+  megaphone: Megaphone,
+  library: Library,
+  home: Home,
+  scroll: Scroll,
+  calendar: Calendar,
+  users: Users,
+  castle: Castle,
+  'chevron-right': ChevronRight,
+  'chevron-down': ChevronDown,
+  menu: Menu,
+  x: X,
+  sun: Sun,
+  moon: Moon,
+  search: Search,
+  'external-link': ExternalLink,
+  'file-text': FileText,
+  'message-square': MessageSquare,
+  'trending-up': TrendingUp,
+  shield: Shield,
+  cpu: Cpu,
+  swords: Swords,
+  building: Building2,
+  brain: Brain,
+  sparkles: Sparkles,
+  award: Award,
+  'bar-chart': BarChart3,
+};
+
+const IconComponent = icons[name];
+---
+
+{IconComponent ? (
+  <IconComponent size={size} class={className} />
+) : (
+  <span class={className}>{name}</span>
+)}

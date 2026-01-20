@@ -1,0 +1,89 @@
+---
+import PillNav from '../components/PillNav.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+
+// Import stylesheets
+import '../styles/global.css';
+import '../styles/glassmorphism.css';
+import '../styles/typography.css';
+import '../styles/components.css';
+
+export interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "Official knowledge base for the SandBoxLife dual-engine platform" } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en" class="theme-dark">
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="generator" content={Astro.generator} />
+  <title>{title} | SandBoxLife Wiki</title>
+  <meta name="description" content={description} />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={`${title} | SandBoxLife Wiki`} />
+  <meta property="og:description" content={description} />
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={`${title} | SandBoxLife Wiki`} />
+  <meta name="twitter:description" content={description} />
+
+  <!-- Preload fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Theme meta -->
+  <meta name="color-scheme" content="dark light">
+  
+  <!-- Prevent FOUC -->
+  <script is:inline>
+    (function() {
+      const theme = localStorage.getItem('theme') || 'dark';
+      document.documentElement.classList.add('theme-' + theme);
+    })();
+  </script>
+</head>
+<body>
+  <!-- Skip to content link for accessibility -->
+  <a href="#main-content" class="sr-only">
+    Skip to content
+  </a>
+
+  <!-- Pill Navigation -->
+  <PillNav />
+
+  <!-- Theme Toggle -->
+  <ThemeToggle />
+
+  <!-- Main Content Area -->
+  <slot />
+</body>
+</html>
+
+<style>
+  /* Consistent background */
+  body {
+    background: var(--bg-dungeon);
+    min-height: 100vh;
+  }
+
+  /* Ensure content doesn't overlap with pill nav */
+  #main-content {
+    padding-top: calc(42px + var(--space-md) + var(--space-md));
+  }
+
+  @media (min-width: 768px) {
+    #main-content {
+      padding-top: calc(42px + var(--space-md) + var(--space-md));
+    }
+  }
+</style>
