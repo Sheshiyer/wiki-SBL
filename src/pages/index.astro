@@ -15,7 +15,7 @@ import Icon from '../components/Icon.astro';
         <!-- Logo & Title -->
         <div class="hero-header">
           <div class="hero-logo">
-            <Icon name="castle" size={48} class="hero-logo-icon" />
+            <img src="/sandboxlife-logo.png" alt="SandBoxLife" class="hero-logo-image" />
           </div>
           <h1 class="hero-title">SandBoxLife Wiki</h1>
           <p class="hero-subtitle">
@@ -211,8 +211,10 @@ import Icon from '../components/Icon.astro';
     margin-bottom: var(--space-lg);
   }
 
-  .hero-logo-icon {
-    color: var(--accent-xp);
+  .hero-logo-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
   }
 
   .hero-title {

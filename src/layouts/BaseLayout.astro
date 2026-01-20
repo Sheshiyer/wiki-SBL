@@ -1,5 +1,5 @@
 ---
-import PillNav from '../components/PillNav.astro';
+import Navigation from '../components/Navigation.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 
 // Import stylesheets
@@ -58,8 +58,8 @@ const { title, description = "Official knowledge base for the SandBoxLife dual-e
     Skip to content
   </a>
 
-  <!-- Pill Navigation -->
-  <PillNav />
+  <!-- Navigation -->
+  <Navigation />
 
   <!-- Theme Toggle -->
   <ThemeToggle />
@@ -74,16 +74,5 @@ const { title, description = "Official knowledge base for the SandBoxLife dual-e
   body {
     background: var(--bg-dungeon);
     min-height: 100vh;
-  }
-
-  /* Ensure content doesn't overlap with pill nav */
-  #main-content {
-    padding-top: calc(42px + var(--space-md) + var(--space-md));
-  }
-
-  @media (min-width: 768px) {
-    #main-content {
-      padding-top: calc(42px + var(--space-md) + var(--space-md));
-    }
   }
 </style>

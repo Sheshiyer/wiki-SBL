@@ -1,32 +1,22 @@
 # SandBoxLife Wiki
 
-![SandBoxLife Logo](public/sandboxlife-logo.png)
-
-Official knowledge base for the SandBoxLife dual-engine behavioral analytics platform.
-
-## 🎯 Overview
-
-SandBoxLife Wiki is a glassmorphism-styled documentation site built with [Astro](https://astro.build/) and designed with a fantasy RPG meets health-tech aesthetic. It serves as the central knowledge base for the SandBoxLife platform—covering product documentation, strategy, market intelligence, sales materials, and marketing content.
+Official knowledge base for the SandBoxLife dual-engine platform.
 
 ## 🚀 Quick Start
 
-### Prerequisites
-
-- [Bun](https://bun.sh/) (recommended) or Node.js 18+
-
-### Installation
+### Development
 
 ```bash
-# Clone and install dependencies
+# Install dependencies
 bun install
 
-# Start development server
+# Start dev server
 bun run dev
+
+# Visit http://localhost:4321
 ```
 
-Visit [http://localhost:4321](http://localhost:4321)
-
-### Build
+### Production Build
 
 ```bash
 # Build for production
@@ -36,183 +26,186 @@ bun run build
 bun run preview
 ```
 
-Static output is generated in the `dist/` directory.
-
 ## 📁 Project Structure
 
 ```
-wiki-SBL/
-├── public/                     # Static assets
-│   ├── sandboxlife-logo.png    # Brand logo
-│   └── favicon.svg             # Site favicon
+sandboxlife-wiki/
 ├── src/
-│   ├── components/             # Reusable Astro components
-│   │   ├── Breadcrumb.astro    # Auto-generated breadcrumbs
-│   │   ├── Navigation.astro    # Sidebar navigation
-│   │   ├── StatCard.astro      # Metric display cards
-│   │   ├── TableOfContents.astro # Page TOC with scroll spy
-│   │   └── ThemeToggle.astro   # Dark/light mode switcher
-│   ├── content/
-│   │   └── docs/               # All documentation markdown
-│   │       ├── product/        # Product overview, methodology
-│   │       ├── strategy/       # Brand messaging, personas
-│   │       ├── market-intelligence/  # Competitive analysis
-│   │       ├── sales-fundraising/    # Pitch deck, investor outreach
-│   │       ├── marketing-content/    # Video scripts, press, social
-│   │       └── resources/      # Technical specs, timeline
-│   ├── layouts/
-│   │   └── BaseLayout.astro    # Main page layout
-│   ├── pages/
-│   │   ├── index.astro         # Home page
-│   │   ├── 404.astro           # Error page
-│   │   └── docs/[...slug].astro # Dynamic doc routes
-│   ├── styles/                 # Global CSS
-│   │   ├── global.css          # CSS variables, resets
-│   │   ├── glassmorphism.css   # Glass effect classes
-│   │   ├── typography.css      # Font styles
-│   │   └── components.css      # Utility classes
-│   └── utils/
-│       └── navigation.ts       # Navigation tree structure
-├── astro.config.mjs            # Astro configuration
-├── package.json                # Dependencies
-└── tsconfig.json               # TypeScript config
+│   ├── components/     # Astro components (Navigation, ThemeToggle, etc.)
+│   ├── content/        # Markdown documentation files
+│   ├── layouts/        # Page layout templates
+│   ├── pages/          # Route pages
+│   ├── styles/         # Global CSS and design tokens
+│   └── utils/          # Helper functions
+├── public/             # Static assets (favicon, images)
+└── dist/               # Production build output
 ```
-
-## 📖 Content Categories
-
-| Category | Description | Pages |
-|----------|-------------|-------|
-| **Product** | Platform overview and methodology | 2 |
-| **Strategy** | Brand messaging, positioning, personas | 4 |
-| **Market Intelligence** | Competitive analysis | 1 |
-| **Sales & Fundraising** | Pitch deck, investor outreach | 2 |
-| **Marketing Content** | Video scripts, press releases, social calendar | 3 |
-| **Resources** | Technical specs, validation timeline | 2 |
-
-**Total: 14 documentation pages**
 
 ## 🎨 Design System
 
 ### Theme: "Ascended Scholar"
+- **Dark Mode** (default): Deep black with gold accents
+- **Light Mode**: Light grey with blue accents
+- **Typography**: Cinzel (headings) + Inter (body)
+- **Glassmorphism**: iOS26-inspired frosted glass effects
 
-The design uses a glassmorphism aesthetic inspired by iOS26, blending fantasy RPG elements with health-tech sophistication.
+### Color Palette
 
-#### Color Tokens
+**Dark Mode:**
+- Background: `#0a0a0a`
+- Text: `#f5f5f7`
+- Accent: `#fbbf24` (Gold)
 
-```css
-/* Dark Theme (Default) */
---color-parchment: #0a0a0f      /* Background */
---color-rune: #e8e4d9            /* Primary text */
---color-chronicle: #a09886       /* Secondary text */
---color-accent-xp: #c9a227       /* Gold accents */
---color-accent-sage: #7d9e7a     /* Green accents */
---color-accent-mystic: #8b7ec8   /* Purple accents */
-```
+**Light Mode:**
+- Background: `#f5f5f7`
+- Text: `#1d1d1f`
+- Accent: `#0071e3` (Blue)
 
-#### Typography
+## 🛠️ Tech Stack
 
-- **Headings:** Cinzel (display serif)
-- **Body:** Inter (system sans-serif)
+- **Framework**: Astro 5.x
+- **Styling**: Pure CSS with CSS Variables
+- **Icons**: Lucide Icons
+- **Animations**: GSAP
+- **Content**: Markdown with MDX support
+- **Build**: Vite + Terser (minification)
 
-### CSS Classes
-
-```html
-<!-- Glass card effect -->
-<div class="glass-card p-lg">...</div>
-
-<!-- Buttons -->
-<button class="btn btn-primary">Primary</button>
-<button class="btn btn-ghost">Ghost</button>
-
-<!-- Layout utilities -->
-<div class="container">...</div>
-<div class="grid grid-cols-2 gap-lg">...</div>
-```
-
-## ✍️ Content Guidelines
-
-### Frontmatter Schema
-
-All documentation pages require frontmatter:
-
-```yaml
----
-title: "Page Title"
-description: "Brief description for SEO and previews"
-category: "product|strategy|market-intelligence|sales-fundraising|marketing-content|resources"
-order: 1
-icon: "scroll"
-tags: ["tag1", "tag2"]
-lastUpdated: "2026-01-20"
-relatedPages: ["page-slug-1", "page-slug-2"]
----
-```
-
-### Writing Style
-
-- **Voice:** Adventurous, scientific-but-accessible, confident
-- **Max words:** ~1,500 per page
-- **Formatting:** Use headers, tables, and code blocks generously
-- **Cross-linking:** Reference related pages with `relatedPages` frontmatter
-
-### Vocabulary
-
-| Preferred | Avoid |
-|-----------|-------|
-| Level up, unlock, earn | Game, play, toy |
-| Adventure, quest, chronicle | Mindfulness, wellness journey |
-| Pattern recognition, methodology | Leverage, synergize |
-| Fellow adventurers | Users, customers |
-
-## 🛠 Development
+## 📝 Content Management
 
 ### Adding New Pages
 
-1. Create a markdown file in the appropriate `src/content/docs/` subdirectory
-2. Add required frontmatter (see schema above)
-3. Update `src/utils/navigation.ts` to include the new page in the sidebar
+1. Create markdown file in `src/content/docs/[category]/`
+2. Add frontmatter:
+   ```yaml
+   ---
+   title: "Page Title"
+   description: "Brief summary"
+   category: "product"
+   order: 1
+   ---
+   ```
+3. Navigation updates automatically from file structure
 
-### Modifying Styles
+### Content Guidelines
 
-Global styles are in `src/styles/`:
-- `global.css` - CSS variables and base styles
-- `glassmorphism.css` - Glass effect utilities
-- `typography.css` - Font families and sizes
-- `components.css` - Button, card, and layout classes
+- Max 1500 words per page
+- Use frontmatter for metadata
+- Cross-link related pages
+- Include code examples in fenced blocks
+- Add alt text to images
 
-### Component Development
+## 🚢 Deployment
 
-Components are in `src/components/`. The main ones:
+### Build Output
 
-- `Navigation.astro` - Sidebar with collapsible categories
-- `TableOfContents.astro` - Auto-generated from page headings
-- `Breadcrumb.astro` - Path-based breadcrumb navigation
-- `ThemeToggle.astro` - Dark/light mode with localStorage persistence
-
-## 📦 Build & Deployment
-
-### Production Build
+The production build generates static files in `dist/`:
 
 ```bash
 bun run build
 ```
 
-Output: `dist/` directory with static HTML, CSS, and assets.
-
 ### Deployment Options
 
-- **Vercel**: Connect repo, auto-deploys on push
-- **Netlify**: Connect repo, configure build command `bun run build`
-- **Static hosting**: Upload `dist/` to any static host
+**Vercel** (Recommended):
+```bash
+npm i -g vercel
+vercel
+```
+
+**Netlify**:
+- Connect GitHub repo
+- Build command: `bun run build`
+- Publish directory: `dist`
+
+**Cloudflare Pages**:
+- Connect GitHub repo
+- Build command: `bun run build`
+- Output directory: `dist`
 
 ### Environment Variables
 
-None required for basic deployment.
+Set `PUBLIC_SITE_URL` for production:
+```
+PUBLIC_SITE_URL=https://wiki.sandboxlife.com
+```
 
-## 📝 License
+## ⚡ Performance
 
-Proprietary - SandBoxLife © 2026
+### Optimizations
+
+- ✅ HTML minification
+- ✅ CSS minification
+- ✅ JavaScript minification (Terser)
+- ✅ Code splitting (GSAP in separate chunk)
+- ✅ CSS inlining for small stylesheets
+- ✅ Console.log removal in production
+- ✅ Content collection caching
+
+### Bundle Sizes
+
+- Initial JS: ~75KB (gzipped: ~29KB)
+- CSS: Inlined for critical path
+- Images: Optimized on build
+
+## 🔍 SEO
+
+- ✅ Sitemap generation (`/sitemap.xml`)
+- ✅ Robots.txt
+- ✅ Open Graph meta tags
+- ✅ Twitter Card meta tags
+- ✅ Semantic HTML
+- ✅ Accessible navigation
+
+## 📱 Responsive Design
+
+- **Mobile**: < 768px (hamburger menu)
+- **Tablet**: 768px - 1023px (sidebar navigation)
+- **Desktop**: 1024px+ (full sidebar navigation)
+
+## 🎯 Features
+
+- **Sidebar Navigation**: Clean, accessible navigation with logo
+- **Theme Toggle**: Dark/light mode with smooth transitions
+- **Search**: Ready for Pagefind integration
+- **Table of Contents**: Auto-generated from headings
+- **Breadcrumbs**: Auto-generated from URL structure
+- **Reading Progress**: Visual progress indicator
+- **Mobile Menu**: Full-screen overlay with animations
+
+## 📚 Documentation Categories
+
+- **Product**: Platform overview, methodology, technical specs
+- **Strategy**: Brand positioning, personas, messaging
+- **Market Intelligence**: Competitive analysis, market gaps
+- **Sales & Fundraising**: Pitch decks, investor outreach
+- **Marketing & Content**: Video scripts, press releases, social calendar
+- **Resources**: Technical specs, validation timeline
+
+## 🐛 Troubleshooting
+
+### Build Errors
+
+```bash
+# Clear cache and rebuild
+rm -rf dist .astro node_modules
+bun install
+bun run build
+```
+
+### CSS Not Loading
+
+Ensure CSS files are imported in `BaseLayout.astro`:
+```astro
+import '../styles/global.css';
+import '../styles/glassmorphism.css';
+import '../styles/typography.css';
+import '../styles/components.css';
+```
+
+## 📄 License
+
+Proprietary - SandBoxLife
 
 ---
 
-**May your chronicles be legendary.** ✨
+*Built with ❤️ using Astro*

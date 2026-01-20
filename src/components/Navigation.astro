@@ -24,7 +24,7 @@ function shouldExpand(item: NavItem): boolean {
   <div class="nav-sidebar-inner">
     <!-- Logo -->
     <a href="/" class="nav-logo">
-      <Icon name="castle" size={24} class="nav-logo-icon" />
+      <img src="/sandboxlife-logo.png" alt="SandBoxLife" class="nav-logo-image" />
       <span class="nav-logo-text">SandBoxLife</span>
     </a>
 
@@ -97,7 +97,7 @@ function shouldExpand(item: NavItem): boolean {
   <nav class="mobile-nav" aria-label="Mobile navigation">
     <div class="mobile-nav-header">
       <a href="/" class="nav-logo">
-        <Icon name="castle" size={24} class="nav-logo-icon" />
+        <img src="/sandboxlife-logo.png" alt="SandBoxLife" class="nav-logo-image" />
         <span class="nav-logo-text">SandBoxLife</span>
       </a>
       <button id="mobile-nav-close" class="mobile-nav-close" aria-label="Close navigation">
@@ -329,8 +329,10 @@ function shouldExpand(item: NavItem): boolean {
     opacity: 0.8;
   }
 
-  .nav-logo-icon {
-    color: var(--accent-xp);
+  .nav-logo-image {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
     flex-shrink: 0;
   }
 
@@ -382,12 +384,12 @@ function shouldExpand(item: NavItem): boolean {
   }
 
   .nav-item.active {
-    background: var(--accent-xp);
+    background: var(--accent-sage);
     color: var(--bg-dungeon);
   }
 
   .nav-item.active:hover {
-    background: #f59e0b;
+    background: #5ab87f;
   }
 
   .nav-item-parent {
